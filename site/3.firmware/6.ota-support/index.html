@@ -1124,27 +1124,51 @@
 <tbody>
 <tr>
 <td>Bootloader</td>
-<td>From target linker/configuration</td>
+<td>MCU ROM: <br />0x0000 - 0x10000</td>
 <td>Bootloader</td>
 <td>Preserve during application update unless an explicitly supported bootloader update is used.</td>
 </tr>
 <tr>
 <td>Active application</td>
-<td>From target linker/configuration</td>
+<td>MCU ROM: <br />0x10000 - 0x80000</td>
 <td>Application</td>
 <td>Must match the bootloader handoff and vector expectations.</td>
 </tr>
 <tr>
-<td>Staging/update image</td>
-<td>From target configuration</td>
-<td>OTA/update path</td>
-<td>Must fit the largest supported image and meet flash erase/program rules.</td>
+<td>First boot Flag</td>
+<td>MCU ROM <br />NVM User Row <br /><code>0x00804020</code></td>
+<td>Application</td>
+<td>One time clear by set to <code>0x01020304</code></td>
 </tr>
 <tr>
-<td>Persistent device data</td>
-<td>From target configuration</td>
+<td>Calibration data</td>
+<td>External Flash <br />0x0000 - sizeof(CalData_t)</td>
 <td>Application</td>
-<td>Define schema, migration, and reset behavior.</td>
+<td>Write each calibration data.</td>
+</tr>
+<tr>
+<td>OTA storage update</td>
+<td>External Flash <br />0x80000 - 0x100000</td>
+<td>Bootloader</td>
+<td>When update OTA, new firmware will be saved at this address.</td>
+</tr>
+<tr>
+<td>OTA storage recovery</td>
+<td>External Flash <br />0x100000 - 0x180000</td>
+<td>Bootloader</td>
+<td>Backup current firmware while OTA. If new firmware is not work then bootloader will recover to original from this address.</td>
+</tr>
+<tr>
+<td>Reserve</td>
+<td>External Flash<br />0x180000 - 0x200000</td>
+<td></td>
+<td>Just reserve for future use</td>
+</tr>
+<tr>
+<td>Chassis info</td>
+<td>External Flash <br />Security register 0x00</td>
+<td>Application</td>
+<td>In factory, this area memory will be inject from printer app </td>
 </tr>
 </tbody>
 </table>
